@@ -5,110 +5,128 @@
 
 /*
  * StudyForge design tokens.
- * Visual direction (from the supplied references): soft lavender canvas, white rounded panels,
- * violet primary, mint/green for exam actions & success, warm amber/orange for emphasis.
- * All text/background pairs below are chosen for >= 4.5:1 contrast in both themes.
+ * Light: fresh green & white — mint-white canvas, white cards, emerald primary, a solid green sidebar,
+ * colourful accents (sky, amber, orange, violet) for charts and highlights.
+ * Dark: ChatGPT-style neutral blacks (#212121 canvas, #171717 sidebar, #2f2f2f surfaces) with a bright green accent.
+ * All text/background pairs below were checked for >= 4.5:1 contrast.
  */
 :root {
   --radius: 0.875rem;
 
-  --background: oklch(0.972 0.008 295);
-  --foreground: oklch(0.21 0.03 285);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.03 285);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.03 285);
+  --background: #f3faf6;
+  --foreground: #10231c;
+  --card: #ffffff;
+  --card-foreground: #10231c;
+  --popover: #ffffff;
+  --popover-foreground: #10231c;
 
-  --primary: oklch(0.52 0.22 285);
-  --primary-foreground: oklch(0.99 0.005 295);
-  --secondary: oklch(0.945 0.025 295);
-  --secondary-foreground: oklch(0.34 0.12 285);
-  --muted: oklch(0.955 0.012 295);
-  --muted-foreground: oklch(0.47 0.03 285);
-  --accent: oklch(0.935 0.04 295);
-  --accent-foreground: oklch(0.34 0.14 285);
+  --primary: #047857;
+  --primary-foreground: #ffffff;
+  --secondary: #e3f5eb;
+  --secondary-foreground: #065f46;
+  --muted: #eaf4ee;
+  --muted-foreground: #4b635a;
+  --accent: #d9f2e4;
+  --accent-foreground: #065f46;
 
   --destructive: oklch(0.55 0.22 27);
-  --success: oklch(0.5 0.12 160);
-  --success-foreground: oklch(0.99 0.005 160);
-  --success-soft: oklch(0.95 0.04 165);
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-soft: #dcfce7;
   --warning: oklch(0.62 0.15 70);
   --warning-soft: oklch(0.96 0.05 85);
   --info-soft: oklch(0.95 0.03 230);
 
-  --border: oklch(0.91 0.018 295);
-  --input: oklch(0.89 0.02 295);
-  --ring: oklch(0.6 0.19 285);
+  --border: #d6eadf;
+  --input: #c9e2d5;
+  --ring: #10b981;
 
   /* Exam canvas (mint) */
-  --exam-canvas: oklch(0.975 0.015 170);
+  --exam-canvas: #ecf9f2;
 
-  /* Brand panel (same deep violet in both themes; text on it is white) */
-  --brand-panel: oklch(0.38 0.17 285);
-  --brand-panel-foreground: oklch(0.99 0.005 295);
+  /* Brand panel (deep green; text on it is white) */
+  --brand-panel: #065f46;
+  --brand-panel-foreground: #ffffff;
+  --brand-highlight: #a7f3d0;
 
-  --chart-1: oklch(0.55 0.22 285);
-  --chart-2: oklch(0.68 0.12 175);
-  --chart-3: oklch(0.8 0.15 85);
-  --chart-4: oklch(0.7 0.17 50);
-  --chart-5: oklch(0.6 0.2 340);
+  /* Colourful, distinct series */
+  --chart-1: #059669;
+  --chart-2: #0ea5e9;
+  --chart-3: #f59e0b;
+  --chart-4: #f97316;
+  --chart-5: #8b5cf6;
 
-  --sidebar: oklch(0.985 0.006 295);
-  --sidebar-foreground: oklch(0.3 0.03 285);
-  --sidebar-primary: oklch(0.52 0.22 285);
-  --sidebar-primary-foreground: oklch(0.99 0.005 295);
-  --sidebar-accent: oklch(0.93 0.045 295);
-  --sidebar-accent-foreground: oklch(0.34 0.15 285);
-  --sidebar-border: oklch(0.91 0.018 295);
-  --sidebar-ring: oklch(0.6 0.19 285);
+  /* Full green sidebar */
+  --sidebar: #065f46;
+  --sidebar-gradient: linear-gradient(165deg, #047857 0%, #065f46 45%, #064e3b 100%);
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted: rgb(255 255 255 / 0.75);
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #065f46;
+  --sidebar-accent: rgb(255 255 255 / 0.16);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.16);
+  --sidebar-ring: #a7f3d0;
+  --sidebar-surface: rgb(255 255 255 / 0.1);
+
+  /* Card hover: lift with a colourful green → sky glow */
+  --card-glow: 0 22px 44px -16px rgb(5 150 105 / 0.55), 0 10px 26px -12px rgb(14 165 233 / 0.45), 0 3px 10px -4px rgb(245 158 11 / 0.3);
+  --card-hover-border: #6ee7b7;
 }
 
 .dark {
-  --background: oklch(0.17 0.025 285);
-  --foreground: oklch(0.96 0.008 295);
-  --card: oklch(0.215 0.03 285);
-  --card-foreground: oklch(0.96 0.008 295);
-  --popover: oklch(0.235 0.03 285);
-  --popover-foreground: oklch(0.96 0.008 295);
+  --background: #212121;
+  --foreground: #ececec;
+  --card: #2a2a2a;
+  --card-foreground: #ececec;
+  --popover: #303030;
+  --popover-foreground: #ececec;
 
-  --primary: oklch(0.72 0.17 290);
-  --primary-foreground: oklch(0.18 0.04 285);
-  --secondary: oklch(0.28 0.05 285);
-  --secondary-foreground: oklch(0.92 0.04 295);
-  --muted: oklch(0.255 0.025 285);
-  --muted-foreground: oklch(0.74 0.02 285);
-  --accent: oklch(0.3 0.06 285);
-  --accent-foreground: oklch(0.94 0.03 295);
+  --primary: #19c37d;
+  --primary-foreground: #0d0d0d;
+  --secondary: #303030;
+  --secondary-foreground: #ececec;
+  --muted: #2a2a2a;
+  --muted-foreground: #b4b4b4;
+  --accent: #333333;
+  --accent-foreground: #f5f5f5;
 
   --destructive: oklch(0.7 0.19 25);
-  --success: oklch(0.75 0.13 165);
-  --success-foreground: oklch(0.18 0.04 165);
-  --success-soft: oklch(0.3 0.05 165);
+  --success: #19c37d;
+  --success-foreground: #0d0d0d;
+  --success-soft: #1d3a2d;
   --warning: oklch(0.82 0.14 80);
-  --warning-soft: oklch(0.32 0.06 80);
-  --info-soft: oklch(0.3 0.05 230);
+  --warning-soft: #3a3220;
+  --info-soft: #1f3040;
 
-  --border: oklch(0.3 0.03 285);
-  --input: oklch(0.34 0.035 285);
-  --ring: oklch(0.65 0.18 288);
+  --border: #383838;
+  --input: #424242;
+  --ring: #19c37d;
 
-  --exam-canvas: oklch(0.19 0.025 200);
-  --brand-panel: oklch(0.3 0.13 285);
+  --exam-canvas: #1c1c1c;
+  --brand-panel: #171717;
+  --brand-highlight: #19c37d;
 
-  --chart-1: oklch(0.72 0.17 290);
-  --chart-2: oklch(0.75 0.12 175);
-  --chart-3: oklch(0.85 0.14 85);
-  --chart-4: oklch(0.75 0.15 50);
-  --chart-5: oklch(0.72 0.17 340);
+  --chart-1: #19c37d;
+  --chart-2: #38bdf8;
+  --chart-3: #fbbf24;
+  --chart-4: #fb923c;
+  --chart-5: #c084fc;
 
-  --sidebar: oklch(0.195 0.028 285);
-  --sidebar-foreground: oklch(0.9 0.015 285);
-  --sidebar-primary: oklch(0.72 0.17 290);
-  --sidebar-primary-foreground: oklch(0.18 0.04 285);
-  --sidebar-accent: oklch(0.31 0.07 285);
-  --sidebar-accent-foreground: oklch(0.95 0.03 295);
-  --sidebar-border: oklch(0.3 0.03 285);
-  --sidebar-ring: oklch(0.65 0.18 288);
+  --sidebar: #171717;
+  --sidebar-gradient: #171717;
+  --sidebar-foreground: #ececec;
+  --sidebar-muted: #b4b4b4;
+  --sidebar-primary: #19c37d;
+  --sidebar-primary-foreground: #0d0d0d;
+  --sidebar-accent: #2f2f2f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #19c37d;
+  --sidebar-surface: #212121;
+
+  --card-glow: 0 18px 40px -16px rgb(25 195 125 / 0.32), 0 8px 24px -12px rgb(56 189 248 / 0.22);
+  --card-hover-border: #4a4a4a;
 }
 
 @theme inline {
@@ -155,6 +173,9 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-surface: var(--sidebar-surface);
+  --color-brand-highlight: var(--brand-highlight);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
@@ -162,7 +183,8 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 10px);
 
-  --shadow-card: 0 1px 2px oklch(0.3 0.05 285 / 0.04), 0 4px 16px -6px oklch(0.3 0.08 285 / 0.08);
+  --shadow-card: 0 1px 2px rgb(6 78 59 / 0.05), 0 6px 18px -8px rgb(6 95 70 / 0.14);
+  --shadow-glow: var(--card-glow);
 }
 
 @layer base {
@@ -191,12 +213,66 @@
 }
 
 @layer utilities {
+  .bg-sidebar-gradient {
+    background: var(--sidebar-gradient);
+  }
+  .dashed-divider-sidebar {
+    background-image: linear-gradient(to right, var(--sidebar-border) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+  }
   .dashed-divider {
     background-image: linear-gradient(to right, var(--border) 50%, transparent 50%);
     background-size: 8px 1px;
     background-repeat: repeat-x;
     height: 1px;
   }
+}
+
+/*
+ * Card hover: every card in the app area lifts slightly and gets a colourful glow. Cards holding form fields only glow (no lift),
+ * so they never move under the pointer while someone is typing. Reduced-motion users get the glow without movement (see base layer).
+ */
+main [data-slot="card"],
+main .shadow-card {
+  transition: box-shadow 220ms ease, transform 220ms ease, border-color 220ms ease;
+}
+main [data-slot="card"]:hover,
+main .shadow-card:hover {
+  box-shadow: var(--card-glow);
+  border-color: var(--card-hover-border);
+}
+main [data-slot="card"]:not(:has(input, textarea, select, [contenteditable])):hover,
+main .shadow-card:not(:has(input, textarea, select, [contenteditable])):hover {
+  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  main [data-slot="card"]:hover,
+  main .shadow-card:hover { transform: none !important; }
+}
+
+/*
+ * Toned tiles (stat cards): a colour stripe on top, a gradient icon bubble and a hover glow in the tile's own colour.
+ * Set --tone with one of the .tone-* classes.
+ */
+.tone-green { --tone: var(--chart-1); --tone-2: var(--chart-2); }
+.tone-sky { --tone: var(--chart-2); --tone-2: var(--chart-5); }
+.tone-amber { --tone: var(--chart-3); --tone-2: var(--chart-4); }
+.tone-violet { --tone: var(--chart-5); --tone-2: var(--chart-2); }
+.tone-tile { position: relative; overflow: hidden; }
+.tone-tile::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--tone), var(--tone-2));
+}
+.tone-bubble {
+  background: linear-gradient(135deg, var(--tone), var(--tone-2));
+  color: #fff;
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+main .tone-tile:hover {
+  box-shadow: 0 22px 44px -16px color-mix(in srgb, var(--tone) 60%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--tone-2) 50%, transparent) !important;
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--border)) !important;
 }
 
 /* ---- Printable question sets (see components/questions/printable.tsx) ---- */

@@ -11,7 +11,7 @@ import type { NavItem } from "./nav-config";
 import { useT } from "@/lib/i18n/client";
 
 /** "Jump to page" palette (⌘K / Ctrl+K). Searches navigation only; it never queries user content. */
-export function CommandSearch({ items, className, registerShortcut = false }: { items: NavItem[]; className?: string; registerShortcut?: boolean }) {
+export function CommandSearch({ items, className, registerShortcut = false, tone = "default" }: { items: NavItem[]; className?: string; registerShortcut?: boolean; tone?: "default" | "sidebar" }) {
   const router = useRouter();
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -48,13 +48,14 @@ export function CommandSearch({ items, className, registerShortcut = false }: { 
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "flex h-10 w-full items-center gap-2 rounded-xl border bg-card px-3 text-sm text-muted-foreground shadow-xs transition-colors hover:border-primary/40",
+          "flex h-10 w-full items-center gap-2 rounded-xl border px-3 text-sm shadow-xs transition-colors",
+          tone === "sidebar" ? "border-sidebar-border bg-sidebar-surface text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-sidebar-ring" : "bg-card text-muted-foreground hover:border-primary/40",
           className,
         )}
       >
         <Search className="size-4" aria-hidden />
         <span className="flex-1 text-left">{t("Search")}</span>
-        <kbd className="rounded-md border bg-muted px-1.5 py-0.5 text-[10px] font-medium">⌘K</kbd>
+        <kbd className={cn("rounded-md border px-1.5 py-0.5 text-[10px] font-medium", tone === "sidebar" ? "border-sidebar-border bg-sidebar-surface text-sidebar-foreground" : "bg-muted")}>⌘K</kbd>
         {/* The accessible name starts with the visible text ("Search ⌘K") so voice-control users can say what they see (WCAG 2.5.3). */}
         <span className="sr-only">{t("Search pages")}</span>
       </button>

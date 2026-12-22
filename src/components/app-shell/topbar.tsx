@@ -23,17 +23,17 @@ export function Topbar({ sections, user, unread }: { sections: NavSection[]; use
   const items = sections.flatMap((s) => s.items);
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-card/80 px-4 backdrop-blur sm:px-6">
+    <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-card/80 px-4 backdrop-blur dark:bg-background/80 sm:px-6">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
           <Button variant="outline" size="icon" className="rounded-xl lg:hidden" aria-label={t("Open navigation menu")}>
             <Menu aria-hidden />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-[19rem] gap-0 bg-sidebar p-0">
+        <SheetContent side="left" className="bg-sidebar-gradient w-[19rem] gap-0 border-sidebar-border p-0 text-sidebar-foreground">
           <SheetTitle className="sr-only">{t("Navigation")}</SheetTitle>
           <SheetDescription className="sr-only">{t("Main navigation for StudyForge AI")}</SheetDescription>
-          <div className="flex h-16 items-center border-b px-5"><Logo href="/workspace" /></div>
+          <div className="flex h-16 items-center border-b border-sidebar-border px-5"><Logo href="/workspace" inverted /></div>
           <div className="flex-1 overflow-y-auto p-3"><SidebarNav sections={sections} onNavigate={() => setOpen(false)} /></div>
         </SheetContent>
       </Sheet>

@@ -22,7 +22,9 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   if (!pathname.startsWith("/reset-password") && (await getMe())) redirect("/workspace");
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden flex-col justify-between bg-brand-panel p-10 text-brand-panel-foreground lg:flex">
+      <aside className="bg-sidebar-gradient relative hidden flex-col justify-between overflow-hidden p-10 [&>:not([aria-hidden])]:relative text-brand-panel-foreground lg:flex">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-chart-2/30 blur-3xl dark:bg-primary/15" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 size-96 rounded-full bg-chart-3/25 blur-3xl dark:bg-chart-2/10" />
         <Logo href="/" inverted />
         <div>
           <h2 className="max-w-md text-3xl font-semibold leading-tight tracking-tight">{t("Study smarter from your own material.")}</h2>

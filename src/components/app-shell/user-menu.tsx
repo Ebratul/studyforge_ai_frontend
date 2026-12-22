@@ -15,7 +15,7 @@ export function initials(name: string): string {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "?";
 }
 
-export function UserMenu({ name, email, image, variant = "card" }: { name: string; email: string; image?: string | null; variant?: "card" | "compact" }) {
+export function UserMenu({ name, email, image, variant = "card" }: { name: string; email: string; image?: string | null; variant?: "card" | "sidebar" | "compact" }) {
   const router = useRouter();
   const t = useT();
   const [pending, setPending] = useState(false);
@@ -37,20 +37,20 @@ export function UserMenu({ name, email, image, variant = "card" }: { name: strin
       <DropdownMenuTrigger
         className={cn(
           "flex items-center gap-3 rounded-xl text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-          variant === "card" ? "w-full border bg-card p-2.5 shadow-xs hover:border-primary/40" : "p-1 hover:bg-accent",
+          variant === "card" ? "w-full border bg-card p-2.5 shadow-xs hover:border-primary/40" : variant === "sidebar" ? "w-full border border-sidebar-border bg-sidebar-surface p-2.5 text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-sidebar-ring" : "p-1 hover:bg-accent",
         )}
       >
         <Avatar className="size-9">
           {image && <AvatarImage src={image} alt="" referrerPolicy="no-referrer" />}
-          <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">{initials(name)}</AvatarFallback>
+          <AvatarFallback className={cn("text-xs font-semibold", variant === "sidebar" ? "bg-sidebar-primary text-sidebar-primary-foreground" : "bg-primary/10 text-primary")}>{initials(name)}</AvatarFallback>
         </Avatar>
-        {variant === "card" && (
+        {variant !== "compact" && (
           <>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold">{name}</span>
-              <span className="block truncate text-xs text-muted-foreground">{email}</span>
+              <span className={cn("block truncate text-xs", variant === "sidebar" ? "text-sidebar-muted" : "text-muted-foreground")}>{email}</span>
             </span>
-            <ChevronsUpDown className="size-4 text-muted-foreground" aria-hidden />
+            <ChevronsUpDown className={cn("size-4", variant === "sidebar" ? "text-sidebar-muted" : "text-muted-foreground")} aria-hidden />
           </>
         )}
         <span className="sr-only">{t("Account menu")}</span>

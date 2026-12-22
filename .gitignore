@@ -1,0 +1,21 @@
+# dependencies / build output
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+playwright-report
+test-results
+src/generated
+
+# secrets & local config (only *.example files are tracked)
+.env
+.env.*
+!.env.example
+.claude/
+
+*.log
+.DS_Store
+.vercel

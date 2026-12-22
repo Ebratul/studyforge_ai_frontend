@@ -9,7 +9,7 @@ export function LogoMark({ className, inverted }: { className?: string; inverted
   return (
     <span
       aria-hidden
-      className={cn("inline-flex size-9 items-center justify-center rounded-xl shadow-sm", inverted ? "bg-white/15 text-white" : "bg-primary text-primary-foreground", className)}
+      className={cn("inline-flex size-9 items-center justify-center rounded-xl shadow-sm", inverted ? "bg-white/15 text-white ring-1 ring-white/20 dark:bg-primary dark:text-primary-foreground dark:ring-0" : "bg-gradient-to-br from-primary to-chart-2 text-primary-foreground", className)}
     >
       <Sparkles className="size-4.5" />
     </span>
@@ -21,7 +21,7 @@ export function Logo({ href = "/", className, showWordmark = true, inverted = fa
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2.5 rounded-lg font-semibold tracking-tight", className)} aria-label={t("StudyForge AI home")}>
       <LogoMark inverted={inverted} />
-      {showWordmark && <span className={cn("text-[15px]", inverted && "text-white")}>StudyForge <span className={inverted ? "text-violet-200" : "text-primary"}>AI</span></span>}
+      {showWordmark && <span className={cn("text-[15px]", inverted && "text-sidebar-foreground")}>StudyForge <span className={inverted ? "text-brand-highlight" : "text-primary"}>AI</span></span>}
     </Link>
   );
 }
