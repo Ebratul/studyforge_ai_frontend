@@ -56,10 +56,10 @@ test.describe("authentication", () => {
 
     await page.getByLabel("Full name").fill("A B");
     await page.getByLabel("Email").fill(uniqueEmail());
-    await page.getByLabel("Password", { exact: true }).fill("weak");
+    await page.getByLabel("Password", { exact: true }).fill("1234");
     await page.getByLabel("Confirm password").fill("different");
     await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page.getByText("Use at least 10 characters.")).toBeVisible();
+    await expect(page.getByText("Use at least 10 characters.")).toHaveCount(0); // any password is allowed, numbers only included
     await expect(page.getByText("Passwords do not match.")).toBeVisible();
     await expect(page).toHaveURL(/\/register/);
   });
