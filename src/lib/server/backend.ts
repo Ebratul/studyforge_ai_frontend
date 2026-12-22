@@ -63,18 +63,50 @@ export const getMe = cache(async (): Promise<Me | null> => {
   }
 });
 
-/** Which optional sign-in providers the backend has configured. Fails closed (no buttons) if the backend is unreachable. */
+/** Which optional sign-in providers the backend has configured. */
 export type DemoAccount = { email: string; password: string };
+
+/**
+ * The demo account to pre-fill when the backend cannot be asked (cold start, outage, missing BACKEND_URL),
+ * so the login form is never left empty. Same defaults as the backend (backend docs/DEMO_ACCOUNT.md).
+ */
+export function fallbackDemoAccount(
+  env: Record<string, string | undefined> = {
+    DEMO_ACCOUNT_ENABLED: process.env.DEMO_ACCOUNT_ENABLED,
+    DEMO_ACCOUNT_EMAIL: process.env.DEMO_ACCOUNT_EMAIL,
+    DEMO_ACCOUNT_PASSWORD: process.env.DEMO_ACCOUNT_PASSWORD,
+  },
+): DemoAccount | null {
+  const enabled = (env.DEMO_ACCOUNT_ENABLED ?? "true").trim().replace(/^["']|["']$/g, "").toLowerCase();
+  if (["false", "0", "no", "off"].includes(enabled)) return null;
+  const email = env.DEMO_ACCOUNT_EMAIL?.trim() || "demo@example.com";
+  const password = env.DEMO_ACCOUNT_PASSWORD || "demo1234";
+  return { email, password };
+}
+
+async function fetchAuthProviders(): Promise<Response> {
+  // One retry: a backend waking from a serverless cold start can miss the first request.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await backendFetch("/api/auth-providers", { signal: AbortSignal.timeout(8000) });
+      if (res.ok || attempt >= 1) return res;
+    } catch (err) {
+      if (attempt >= 1) throw err;
+    }
+  }
+}
+
+/** Google stays hidden if the backend is unreachable; the demo account falls back to `fallbackDemoAccount`. */
 export const getAuthProviders = cache(async (): Promise<{ google: boolean; demo: DemoAccount | null }> => {
   try {
-    const res = await backendFetch("/api/auth-providers");
-    if (!res.ok) return { google: false, demo: null };
+    const res = await fetchAuthProviders();
+    if (!res.ok) return { google: false, demo: fallbackDemoAccount() };
     const body = (await res.json()) as { google?: unknown; demo?: { email?: unknown; password?: unknown } | null };
     const d = body.demo;
     const demo = d && typeof d.email === "string" && typeof d.password === "string" && d.email && d.password ? { email: d.email, password: d.password } : null;
     return { google: body.google === true, demo };
   } catch {
-    return { google: false, demo: null };
+    return { google: false, demo: fallbackDemoAccount() };
   }
 });
 
