@@ -31,6 +31,7 @@ const TABS: (AdminTab & { adminOnly?: boolean })[] = [
   { href: "/admin/jobs", label: "Jobs", slug: "jobs" },
   { href: "/admin/health", label: "Health", slug: "health" },
   { href: "/admin/audit", label: "Audit", slug: "audit" },
+  { href: "/admin/rag", label: "RAG settings", slug: "rag", adminOnly: true },
   { href: "/admin/config", label: "Config", slug: "config", adminOnly: true },
 ];
 export const adminTabs = (role: AdminRole): AdminTab[] => TABS.filter((t) => !t.adminOnly || canViewConfig(role)).map(({ href, label, slug }) => ({ href, label, slug }));

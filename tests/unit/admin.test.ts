@@ -25,8 +25,9 @@ describe("role-based visibility (display only; the server enforces every rule)",
     }
   });
   it("the Config tab is not offered to SUPPORT", () => {
-    expect(adminTabs("ADMIN").map((t) => t.slug)).toEqual(["overview", "users", "usage", "metrics", "jobs", "health", "audit", "config"]);
+    expect(adminTabs("ADMIN").map((t) => t.slug)).toEqual(["overview", "users", "usage", "metrics", "jobs", "health", "audit", "rag", "config"]);
     expect(adminTabs("SUPPORT").map((t) => t.slug)).not.toContain("config");
+    expect(adminTabs("SUPPORT").map((t) => t.slug)).not.toContain("rag");
   });
   it("marks the active tab from the path ('/admin' only matches the overview)", () => {
     expect(activeTab("/admin")).toBe("overview");

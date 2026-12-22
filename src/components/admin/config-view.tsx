@@ -8,7 +8,7 @@ export function ConfigView({ groups }: { groups: ConfigGroup[] }) {
     <div className="space-y-6">
       <p className="flex items-start gap-2 rounded-xl border bg-muted/40 px-4 py-3 text-sm" data-testid="config-note">
         <EyeOff className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
-        <span>Secret values — API keys, encryption keys, tokens, passwords and connection strings — are never displayed or returned. This page is read-only; settings are changed through the deployment&apos;s environment.</span>
+        <span>Secret values — API keys, encryption keys, tokens, passwords and connection strings — are never displayed or returned. This page is read-only; settings are changed through the deployment&apos;s environment, except chunking and retrieval, which are edited under RAG settings.</span>
       </p>
       {groups.length === 0 && <p className="text-sm text-muted-foreground">No configuration was returned.</p>}
       {groups.map((g, i) => (
