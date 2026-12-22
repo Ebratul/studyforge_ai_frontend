@@ -398,7 +398,8 @@ test.describe("settings in Bangla", () => {
     await p.getByLabel("ইমেইল").fill(uniqueEmail("bn"));
     await p.getByLabel("পাসওয়ার্ড", { exact: true }).fill("short");
     await p.getByRole("button", { name: "অ্যাকাউন্ট তৈরি করুন" }).click();
-    await expect(p.getByText("কমপক্ষে ১০টি অক্ষর ব্যবহার করুন।")).toBeVisible();
+    // any password is allowed now; a mismatched confirmation is still reported in Bangla
+    await expect(p.getByText("পাসওয়ার্ড দুটি মেলেনি।")).toBeVisible();
     expect(await englishLeft(p, USER_DATA)).toEqual([]);
     await a11y(p, "bn register");
     await shot(p, "bn-register-desktop");

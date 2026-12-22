@@ -50,7 +50,7 @@ export function ChangePasswordCard() {
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2"><PasswordField label={t("Current password")} autoComplete="current-password" error={errors.currentPassword?.message} {...register("currentPassword")} /></div>
-          <PasswordField label={t("New password")} autoComplete="new-password" hint={t("At least 10 characters, with a letter and a number.")} error={errors.newPassword?.message} {...register("newPassword")} />
+          <PasswordField label={t("New password")} autoComplete="new-password" hint={t("Any letters, numbers or symbols.")} error={errors.newPassword?.message} {...register("newPassword")} />
           <PasswordField label={t("Confirm new password")} autoComplete="new-password" error={errors.confirm?.message} {...register("confirm")} />
         </CardContent>
         <CardFooter className="justify-end">

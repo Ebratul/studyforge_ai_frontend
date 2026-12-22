@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 import type { z } from "zod";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,14 +17,15 @@ import { useT } from "@/lib/i18n/client";
 
 type Values = z.input<typeof loginSchema>;
 
-export function LoginForm() {
+/** `demo`: the public demo account (backend docs/DEMO_ACCOUNT.md); its credentials are pre-filled so visitors can sign in with one click. */
+export function LoginForm({ demo = null }: { demo?: { email: string; password: string } | null }) {
   const router = useRouter();
   const t = useT();
   const params = useSearchParams();
   const [formError, setFormError] = useState<string | null>(null);
   const {
     register, handleSubmit, formState: { errors, isSubmitting },
-  } = useForm<Values>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "" } });
+  } = useForm<Values>({ resolver: zodResolver(loginSchema), defaultValues: { email: demo?.email ?? "", password: demo?.password ?? "" } });
 
   async function onSubmit(values: Values) {
     setFormError(null);
@@ -49,6 +50,15 @@ export function LoginForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4" aria-label={t("Sign in")}>
       {params.get("reset") === "1" && (
         <Alert><AlertDescription>{t("Your password was updated. Sign in with the new password.")}</AlertDescription></Alert>
+      )}
+      {demo && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-primary/30 bg-primary/5 px-3.5 py-3 text-sm" data-testid="demo-account-note">
+          <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+          <p>
+            <span className="font-medium">{t("Demo account filled in")}</span>{" "}
+            <span className="text-muted-foreground">{t("Just press Sign in to try StudyForge. Email: {email} · Password: {password}", { email: demo.email, password: demo.password })}</span>
+          </p>
+        </div>
       )}
       {formError && (
         <Alert variant="destructive" role="alert"><AlertDescription>{formError}</AlertDescription></Alert>

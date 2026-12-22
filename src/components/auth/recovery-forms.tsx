@@ -93,7 +93,7 @@ export function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4" aria-label={t("Choose a new password")}>
       {formError && <Alert variant="destructive" role="alert"><AlertDescription>{formError}</AlertDescription></Alert>}
-      <PasswordField label={t("New password")} autoComplete="new-password" hint={t("At least 10 characters, with a letter and a number.")} error={errors.password?.message} {...register("password")} />
+      <PasswordField label={t("New password")} autoComplete="new-password" hint={t("Any letters, numbers or symbols.")} error={errors.password?.message} {...register("password")} />
       <PasswordField label={t("Confirm new password")} autoComplete="new-password" error={errors.confirmPassword?.message} {...register("confirmPassword")} />
       <Button type="submit" className="h-10 w-full rounded-xl" disabled={isSubmitting}>
         {isSubmitting && <Loader2 className="animate-spin" aria-hidden />} {t("Update password")}

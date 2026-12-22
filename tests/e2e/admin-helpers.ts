@@ -39,6 +39,7 @@ export const SECTIONS: { path: string; tab: string; heading: RegExp }[] = [
   { path: "/admin/jobs", tab: "Jobs", heading: /Background jobs/ },
   { path: "/admin/health", tab: "Health", heading: /^Services$/ },
   { path: "/admin/audit", tab: "Audit", heading: /Security audit events/ },
+  { path: "/admin/rag", tab: "RAG settings", heading: /Document chunking/ },
   { path: "/admin/config", tab: "Config", heading: /.+/ },
 ];
 

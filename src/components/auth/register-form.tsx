@@ -67,7 +67,7 @@ export function RegisterForm() {
       {formError && <Alert variant="destructive" role="alert"><AlertDescription>{formError}</AlertDescription></Alert>}
       <FormField label={t("Full name")} autoComplete="name" error={errors.name?.message} {...register("name")} />
       <FormField label={t("Email")} type="email" autoComplete="email" inputMode="email" error={errors.email?.message} {...register("email")} />
-      <PasswordField label={t("Password")} autoComplete="new-password" hint={t("At least 10 characters, with a letter and a number.")} error={errors.password?.message} {...register("password")} />
+      <PasswordField label={t("Password")} autoComplete="new-password" hint={t("Any letters, numbers or symbols.")} error={errors.password?.message} {...register("password")} />
       <PasswordField label={t("Confirm password")} autoComplete="new-password" error={errors.confirmPassword?.message} {...register("confirmPassword")} />
       <Button type="submit" className="h-10 w-full rounded-xl" disabled={isSubmitting}>
         {isSubmitting && <Loader2 className="animate-spin" aria-hidden />} {t("Create account")}

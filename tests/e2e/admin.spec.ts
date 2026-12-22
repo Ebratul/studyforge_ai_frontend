@@ -48,6 +48,8 @@ test.describe("access: the console does not advertise itself", () => {
     await expect(p.getByRole("button", { name: /Retry/ })).toHaveCount(0);
 
     expect((await p.goto("/admin/config"))?.status()).toBe(404);
+    expect((await p.goto("/admin/rag"))?.status()).toBe(404);
+    expect((await api(p, "PUT", "/api/admin/rag-settings", { retrievalTopK: 3 })).status()).toBe(404);
     // the server refuses mutations too, whatever the UI shows
     expect((await api(p, "PATCH", `/api/admin/users/${other.id}`, { status: "SUSPENDED", reason: "nope" })).status()).toBe(404);
     expect((await api(p, "PATCH", `/api/admin/users/${other.id}`, { role: "ADMIN" })).status()).toBe(404);
@@ -225,6 +227,42 @@ test.describe("administrator console", () => {
   });
 });
 
+test.describe("RAG settings", () => {
+  test("an admin changes chunking and retrieval values in the website instead of .env, then resets one to the default", async ({ browser }) => {
+    const admin = await userWithRole(browser, "ADMIN");
+    const p = admin.page;
+    await sql('DELETE FROM "RagSettings"');
+    try {
+      await p.goto("/admin/rag");
+      await expectConsole(p);
+      const size = p.getByLabel("Chunk size (characters)");
+      const topK = p.getByLabel("Passages per answer");
+      await expect(size).toHaveValue("");
+      await expect(size).toHaveAttribute("placeholder", "3200");
+
+      await size.fill("300");
+      await p.getByRole("button", { name: "Save settings" }).click();
+      await expect(p.getByText("Must be between 400 and 12000.")).toBeVisible();
+
+      await size.fill("1800");
+      await topK.fill("8");
+      await p.getByRole("button", { name: "Save settings" }).click();
+      await expect(p.getByText("RAG settings saved")).toBeVisible();
+      const [saved] = await sql<{ chunkTargetChars: number; retrievalTopK: number }>('SELECT "chunkTargetChars", "retrievalTopK" FROM "RagSettings"');
+      expect(saved).toEqual({ chunkTargetChars: 1800, retrievalTopK: 8 });
+
+      await p.reload();
+      await expect(size).toHaveValue("1800");
+      await p.getByRole("button", { name: "Use default" }).last().click(); // the retrieval group's only overridden field
+      await p.getByRole("button", { name: "Save settings" }).click();
+      await expect(p.getByText("RAG settings saved").last()).toBeVisible();
+      await expect.poll(async () => (await sql<{ retrievalTopK: number | null }>('SELECT "retrievalTopK" FROM "RagSettings"'))[0]?.retrievalTopK).toBeNull();
+    } finally {
+      await sql('DELETE FROM "RagSettings"');
+    }
+  });
+});
+
 test.describe("accessibility and responsive layout", () => {
   test("every admin section passes axe for ADMIN", async ({ browser }) => {
     const admin = await userWithRole(browser, "ADMIN");
@@ -270,7 +308,7 @@ test.describe("accessibility and responsive layout", () => {
 
   test("SUPPORT's read-only sections pass axe too", async ({ browser }) => {
     const support = await userWithRole(browser, "SUPPORT");
-    for (const s of SECTIONS.filter((x) => x.path !== "/admin/config")) {
+    for (const s of SECTIONS.filter((x) => x.path !== "/admin/config" && x.path !== "/admin/rag")) {
       await support.page.goto(s.path);
       await expectConsole(support.page);
       await a11y(support.page, `support ${s.path}`);

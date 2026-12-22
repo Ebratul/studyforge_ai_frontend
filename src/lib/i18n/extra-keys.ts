@@ -5,9 +5,8 @@ import { msg } from "./translate";
  * They are listed here so the extraction/coverage script sees them; components translate them with `t(message)`.
  */
 export const EXTRA_KEYS = [
-  msg("Use at least 10 characters."),
+  msg("Enter a password."),
   msg("Use at most 128 characters."),
-  msg("Include at least one letter and one number."),
   msg("Enter your name."),
   msg("Use at most 80 characters."),
   msg("Use at most 60 characters."),

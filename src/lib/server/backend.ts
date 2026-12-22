@@ -64,14 +64,17 @@ export const getMe = cache(async (): Promise<Me | null> => {
 });
 
 /** Which optional sign-in providers the backend has configured. Fails closed (no buttons) if the backend is unreachable. */
-export const getAuthProviders = cache(async (): Promise<{ google: boolean }> => {
+export type DemoAccount = { email: string; password: string };
+export const getAuthProviders = cache(async (): Promise<{ google: boolean; demo: DemoAccount | null }> => {
   try {
     const res = await backendFetch("/api/auth-providers");
-    if (!res.ok) return { google: false };
-    const body = (await res.json()) as { google?: unknown };
-    return { google: body.google === true };
+    if (!res.ok) return { google: false, demo: null };
+    const body = (await res.json()) as { google?: unknown; demo?: { email?: unknown; password?: unknown } | null };
+    const d = body.demo;
+    const demo = d && typeof d.email === "string" && typeof d.password === "string" && d.email && d.password ? { email: d.email, password: d.password } : null;
+    return { google: body.google === true, demo };
   } catch {
-    return { google: false };
+    return { google: false, demo: null };
   }
 });
 
