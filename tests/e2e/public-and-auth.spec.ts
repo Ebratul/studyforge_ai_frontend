@@ -75,6 +75,17 @@ test.describe("authentication", () => {
     await expect(page).toHaveURL(/\/workspace/);
   });
 
+  test("the demo account is pre-filled: one click on Sign in opens the workspace, and its password can't be changed", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.getByTestId("demo-account-note")).toContainText("demo@example.com");
+    await expect(page.getByLabel("Email")).toHaveValue("demo@example.com");
+    await expect(page.getByLabel("Password", { exact: true })).toHaveValue("demo1234");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/workspace/);
+    const res = await page.request.post("/api/auth/change-password", { data: { currentPassword: "demo1234", newPassword: "taken" }, headers: { origin: new URL(page.url()).origin } });
+    expect(res.status()).toBe(403);
+  });
+
   test("wrong password and unknown email show the same generic error", async ({ page }) => {
     const { email } = await register(page);
     await signOut(page);
