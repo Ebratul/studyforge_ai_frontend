@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * StudyForge design tokens.
+ * Light: fresh green & white — mint-white canvas, white cards, emerald primary, a solid green sidebar,
+ * colourful accents (sky, amber, orange, violet) for charts and highlights.
+ * Dark: ChatGPT-style neutral blacks (#212121 canvas, #171717 sidebar, #2f2f2f surfaces) with a bright green accent.
+ * All text/background pairs below were checked for >= 4.5:1 contrast.
+ */
+:root {
+  --radius: 0.875rem;
+
+  --background: #f3faf6;
+  --foreground: #10231c;
+  --card: #ffffff;
+  --card-foreground: #10231c;
+  --popover: #ffffff;
+  --popover-foreground: #10231c;
+
+  --primary: #047857;
+  --primary-foreground: #ffffff;
+  --secondary: #e3f5eb;
+  --secondary-foreground: #065f46;
+  --muted: #eaf4ee;
+  --muted-foreground: #4b635a;
+  --accent: #d9f2e4;
+  --accent-foreground: #065f46;
+
+  --destructive: oklch(0.55 0.22 27);
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-soft: #dcfce7;
+  --warning: oklch(0.62 0.15 70);
+  --warning-soft: oklch(0.96 0.05 85);
+  --info-soft: oklch(0.95 0.03 230);
+
+  --border: #d6eadf;
+  --input: #c9e2d5;
+  --ring: #10b981;
+
+  /* Exam canvas (mint) */
+  --exam-canvas: #ecf9f2;
+
+  /* Brand panel (deep green; text on it is white) */
+  --brand-panel: #065f46;
+  --brand-panel-foreground: #ffffff;
+  --brand-highlight: #a7f3d0;
+
+  /* Colourful, distinct series */
+  --chart-1: #059669;
+  --chart-2: #0ea5e9;
+  --chart-3: #f59e0b;
+  --chart-4: #f97316;
+  --chart-5: #8b5cf6;
+
+  /* Full green sidebar */
+  --sidebar: #065f46;
+  --sidebar-gradient: linear-gradient(165deg, #047857 0%, #065f46 45%, #064e3b 100%);
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted: rgb(255 255 255 / 0.75);
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #065f46;
+  --sidebar-accent: rgb(255 255 255 / 0.16);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.16);
+  --sidebar-ring: #a7f3d0;
+  --sidebar-surface: rgb(255 255 255 / 0.1);
+
+  /* Card hover: lift with a colourful green → sky glow */
+  --card-glow: 0 22px 44px -16px rgb(5 150 105 / 0.55), 0 10px 26px -12px rgb(14 165 233 / 0.45), 0 3px 10px -4px rgb(245 158 11 / 0.3);
+  --card-hover-border: #6ee7b7;
+}
+
+.dark {
+  --background: #212121;
+  --foreground: #ececec;
+  --card: #2a2a2a;
+  --card-foreground: #ececec;
+  --popover: #303030;
+  --popover-foreground: #ececec;
+
+  --primary: #19c37d;
+  --primary-foreground: #0d0d0d;
+  --secondary: #303030;
+  --secondary-foreground: #ececec;
+  --muted: #2a2a2a;
+  --muted-foreground: #b4b4b4;
+  --accent: #333333;
+  --accent-foreground: #f5f5f5;
+
+  --destructive: oklch(0.7 0.19 25);
+  --success: #19c37d;
+  --success-foreground: #0d0d0d;
+  --success-soft: #1d3a2d;
+  --warning: oklch(0.82 0.14 80);
+  --warning-soft: #3a3220;
+  --info-soft: #1f3040;
+
+  --border: #383838;
+  --input: #424242;
+  --ring: #19c37d;
+
+  --exam-canvas: #1c1c1c;
+  --brand-panel: #171717;
+  --brand-highlight: #19c37d;
+
+  --chart-1: #19c37d;
+  --chart-2: #38bdf8;
+  --chart-3: #fbbf24;
+  --chart-4: #fb923c;
+  --chart-5: #c084fc;
+
+  --sidebar: #171717;
+  --sidebar-gradient: #171717;
+  --sidebar-foreground: #ececec;
+  --sidebar-muted: #b4b4b4;
+  --sidebar-primary: #19c37d;
+  --sidebar-primary-foreground: #0d0d0d;
+  --sidebar-accent: #2f2f2f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #19c37d;
+  --sidebar-surface: #212121;
+
+  --card-glow: 0 18px 40px -16px rgb(25 195 125 / 0.32), 0 8px 24px -12px rgb(56 189 248 / 0.22);
+  --card-hover-border: #4a4a4a;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-noto-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-exam-canvas: var(--exam-canvas);
+  --color-brand-panel: var(--brand-panel);
+  --color-brand-panel-foreground: var(--brand-panel-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-surface: var(--sidebar-surface);
+  --color-brand-highlight: var(--brand-highlight);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-card: 0 1px 2px rgb(6 78 59 / 0.05), 0 6px 18px -8px rgb(6 95 70 / 0.14);
+  --shadow-glow: var(--card-glow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .bg-sidebar-gradient {
+    background: var(--sidebar-gradient);
+  }
+  .dashed-divider-sidebar {
+    background-image: linear-gradient(to right, var(--sidebar-border) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+  }
+  .dashed-divider {
+    background-image: linear-gradient(to right, var(--border) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+  }
+}
+
+/*
+ * Card hover: every card in the app area lifts slightly and gets a colourful glow. Cards holding form fields only glow (no lift),
+ * so they never move under the pointer while someone is typing. Reduced-motion users get the glow without movement (see base layer).
+ */
+main [data-slot="card"],
+main .shadow-card {
+  transition: box-shadow 220ms ease, transform 220ms ease, border-color 220ms ease;
+}
+main [data-slot="card"]:hover,
+main .shadow-card:hover {
+  box-shadow: var(--card-glow);
+  border-color: var(--card-hover-border);
+}
+main [data-slot="card"]:not(:has(input, textarea, select, [contenteditable])):hover,
+main .shadow-card:not(:has(input, textarea, select, [contenteditable])):hover {
+  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  main [data-slot="card"]:hover,
+  main .shadow-card:hover { transform: none !important; }
+}
+
+/*
+ * Toned tiles (stat cards): a colour stripe on top, a gradient icon bubble and a hover glow in the tile's own colour.
+ * Set --tone with one of the .tone-* classes.
+ */
+.tone-green { --tone: var(--chart-1); --tone-2: var(--chart-2); }
+.tone-sky { --tone: var(--chart-2); --tone-2: var(--chart-5); }
+.tone-amber { --tone: var(--chart-3); --tone-2: var(--chart-4); }
+.tone-violet { --tone: var(--chart-5); --tone-2: var(--chart-2); }
+.tone-tile { position: relative; overflow: hidden; }
+.tone-tile::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--tone), var(--tone-2));
+}
+.tone-bubble {
+  background: linear-gradient(135deg, var(--tone), var(--tone-2));
+  color: #fff;
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+main .tone-tile:hover {
+  box-shadow: 0 22px 44px -16px color-mix(in srgb, var(--tone) 60%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--tone-2) 50%, transparent) !important;
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--border)) !important;
+}
+
+/* ---- Printable question sets (see components/questions/printable.tsx) ---- */
+.sf-print-portal { display: none; }
+@media print {
+  html.sf-printing body > *:not(.sf-print-portal) { display: none !important; }
+  html.sf-printing .sf-print-portal { display: block; background: #fff; color: #000; font-size: 11.5pt; line-height: 1.45; }
+  html.sf-printing .sf-print-head h1 { font-size: 18pt; margin: 0 0 4pt; }
+  html.sf-printing .sf-print-head p { margin: 0; font-size: 10pt; color: #333; }
+  html.sf-printing .sf-print-note { font-style: italic; margin-bottom: 12pt !important; }
+  html.sf-printing .sf-print-list, html.sf-printing .sf-options, html.sf-printing .sf-key ol { list-style: none; padding: 0; margin: 0; }
+  html.sf-printing .sf-q { break-inside: avoid; margin: 0 0 14pt; }
+  html.sf-printing .sf-q blockquote { margin: 0 0 6pt; padding: 4pt 8pt; border-left: 3pt solid #999; }
+  html.sf-printing .sf-q-marks { color: #444; font-size: 10pt; }
+  html.sf-printing .sf-options { margin: 4pt 0 0 14pt; }
+  html.sf-printing .sf-options li { margin: 2pt 0; }
+  html.sf-printing .sf-answer { margin: 2pt 0 0; font-size: 10.5pt; color: #222; }
+  html.sf-printing .sf-key { break-before: page; }
+  html.sf-printing .sf-key h2 { font-size: 14pt; }
+  @page { margin: 16mm; }
+}
+
+/* Bangla: Noto Sans Bengali first, roomier line height so conjuncts and vowel signs (ি ে ৃ) are never clipped, no letter-spacing/uppercase tricks. */
+:lang(bn) {
+  font-family: var(--font-noto-bengali), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+:lang(bn) .uppercase { text-transform: none; letter-spacing: 0; }
+:lang(bn) h1, :lang(bn) h2, :lang(bn) h3 { line-height: 1.4; }
+:lang(bn) button, :lang(bn) input, :lang(bn) select, :lang(bn) textarea, :lang(bn) [role="tab"] { line-height: 1.5; }
